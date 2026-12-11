@@ -1,4 +1,4 @@
-import { type Engine, type Vector, vec, type Audio, CollisionType } from 'excalibur';
+import { type Engine, type Vector, vec, type SoundTrack, CollisionType } from 'excalibur';
 import { Config } from '../config';
 import { ScreenManager } from '../utils/screen-manager';
 import { Spectator } from './spectator';
@@ -12,13 +12,13 @@ export class SpectatorGroup extends ThrottledActor {
     private side: 'left' | 'right';
     private density: number;
     private sound = Config.SPECTATORS_SOUNDS[~~(Math.random() * Config.SPECTATORS_SOUNDS.length)];
-    private soundInstance?: Audio;
+    private soundInstance?: SoundTrack;
     private shouldPlayIntenseSound = Math.random() < Config.SPECTATORS_INTENSE_SOUND_PROBABILITY;
     private shouldPlayBellsSound = Math.random() < Config.SPECTATORS_BELLS_SOUND_PROBABILITY;
     private bellsSound = this.shouldPlayBellsSound
         ? Config.SPECTATORS_BELLS_SOUNDS[~~(Math.random() * Config.SPECTATORS_BELLS_SOUNDS.length)]
         : null;
-    private bellsSoundInstance?: Audio;
+    private bellsSoundInstance?: SoundTrack;
 
     constructor(engine: Engine, position: Vector, density: number, side: 'left' | 'right') {
         super(Config.THROTTLING_SPECTATOR_GROUP, {
@@ -39,11 +39,9 @@ export class SpectatorGroup extends ThrottledActor {
     protected override throttledUpdate(): void {
         if (ScreenManager.isNearScreen(this, this.scene!.camera) && !this.children?.length) {
             this.buildSpectators();
-            (this.engine as Game).soundPlayer.playSound(this.sound, 0.001, true, true);
-            this.soundInstance = this.sound.instances[this.sound.instanceCount() - 1];
+            this.soundInstance = (this.engine as Game).soundPlayer.startTrack(this.sound, 0.001, true);
             if (this.shouldPlayBellsSound) {
-                (this.engine as Game).soundPlayer.playSound(this.bellsSound!, 0.001, true, true);
-                this.bellsSoundInstance = this.bellsSound!.instances[this.bellsSound!.instanceCount() - 1];
+                this.bellsSoundInstance = (this.engine as Game).soundPlayer.startTrack(this.bellsSound!, 0.001, true);
             }
         }
 

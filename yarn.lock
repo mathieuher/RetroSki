@@ -2642,10 +2642,10 @@ eventsource@^3.0.2:
   dependencies:
     eventsource-parser "^3.0.1"
 
-excalibur@0.32.0:
-  version "0.32.0"
-  resolved "https://registry.yarnpkg.com/excalibur/-/excalibur-0.32.0.tgz#0ff830277898d7f1e06a2dfd93bad10e0d6279bb"
-  integrity sha512-anCvsZK2Dh3BTlw/ERHr3fvfqF2vdJHw88soCs3r6EIwxbhibNRILMZw3Ae6GMTY8FkzRfkGLyk7DlEZVesUaw==
+excalibur@1.0.1:
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/excalibur/-/excalibur-1.0.1.tgz#1b5863991cb918aa45db41a21b4e636578c7a8e7"
+  integrity sha512-/4xxECZbBQs5Eme3QQKjaWVTy8uynXrRl7gK7qvfjsHzLWaVrPmPIlYIFoEvu1N+BQkYHhVm8hDJWwI5wLLBOQ==
 
 exponential-backoff@^3.1.1:
   version "3.1.3"
