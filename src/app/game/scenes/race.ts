@@ -29,7 +29,7 @@ export class Race extends Scene {
     private uiTimer = new Timer({
         interval: 120,
         repeats: true,
-        fcn: () => {
+        action: () => {
             this.updateRacingUi();
         }
     });

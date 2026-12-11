@@ -10,7 +10,7 @@ export class GamepadsManager {
     }
 
     public getConnectedGamepads(): Gamepad[] {
-        return this.engine.input.gamepads.getValidGamepads().filter(gamepad => gamepad.connected);
+        return this.engine.input.gamepads.getValidGamepads().filter(gamepad => gamepad.isConnected);
     }
 
     public getFirstGamepad(): Gamepad {
@@ -40,6 +40,6 @@ export class GamepadsManager {
 
     private initGamepads(): void {
         this.engine.input.gamepads.setMinimumGamepadConfiguration({ axis: 2, buttons: 4 });
-        this.engine.input.gamepads.enabled = true;
+        this.engine.input.gamepads.pollingEnabled = true;
     }
 }

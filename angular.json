@@ -118,9 +118,20 @@
                             "zone.js",
                             "zone.js/testing"
                         ],
+                        "karmaConfig": "karma.conf.js",
                         "tsConfig": "tsconfig.spec.json",
                         "inlineStyleLanguage": "scss",
                         "assets": [
+                            {
+                                "glob": "**/*",
+                                "input": "src/app/game/images",
+                                "output": "assets/images"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "src/app/game/sounds",
+                                "output": "assets/sounds"
+                            },
                             {
                                 "glob": "**/*",
                                 "input": "public"
